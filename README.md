@@ -2,7 +2,7 @@
 
 **O'Reilly Media, December 2019.** Code and notes for the book by Noah Gift, Kennedy Behrman, Alfredo Deza and Grig Gheorghiu.
 
-[![Python for DevOps book cover](https://www.noahgift.com/img/python_devops.png)](https://www.amazon.com/Python-DevOps-Ruthlessly-Effective-Automation-dp-149205769X/dp/149205769X)
+[![Python for DevOps book cover](https://learning.oreilly.com/covers/urn:orm:book:9781492057680/400w/)](https://www.amazon.com/Python-DevOps-Ruthlessly-Effective-Automation-dp-149205769X/dp/149205769X)
 
 [Amazon (print)](https://www.amazon.com/Python-DevOps-Ruthlessly-Effective-Automation-dp-149205769X/dp/149205769X) · [Kindle](https://www.amazon.com/Python-DevOps-Ruthlessly-Effective-Automation-ebook-dp-B082P97LDW/dp/B082P97LDW) · [Barnes & Noble](https://www.barnesandnoble.com/w/python-for-devops-noah-gift/1132124390?ean=9781492057697#/) · [Nook](https://www.barnesandnoble.com/w/python-for-devops-noah-gift/1132124390?ean=9781492057642#/) · [O'Reilly](http://shop.oreilly.com/product/0636920274902.do) · [Book website](https://pythondevops.com/)
 
@@ -41,12 +41,12 @@ Pragmatic AI Labs has 25+ specializations and 125+ courses on Coursera and edX. 
 | 6. Continuous Integration and Continuous Deployment | [Source](https://github.com/noahgift/hugotools) · [Notes](https://paiml.github.io/python_devops_book/notes/chap6) |
 | 7. Monitoring and Logging | |
 | 8. Pytest for DevOps | |
-| 9. Cloud Computing | [Source](https://github.com/paiml/python_devops_book/tree/master/src/chap9) · [Notes](https://paiml.github.io/python_devops_book/notes/chap9) |
+| 9. Cloud Computing | [Source](https://github.com/paiml/python_devops_book/tree/master/src/chap09-CloudComputing) · [Notes](https://paiml.github.io/python_devops_book/notes/chap9) |
 | 10. Infrastructure as Code | |
 | 11. Container Technologies: Docker and Docker Compose | |
 | 12. Container Orchestration: Kubernetes | |
 | 13. Serverless Technologies | |
-| 14. MLOps and Machine Learning Engineering | [Source](https://github.com/paiml/python_devops_book/tree/master/src/chap14) · [Notes](https://paiml.github.io/python_devops_book/notes/chap14) |
+| 14. MLOps and Machine Learning Engineering | [Source](https://github.com/paiml/python_devops_book/tree/master/src/chap14-MLOps) · [Notes](https://paiml.github.io/python_devops_book/notes/chap14) |
 | 15. Data Engineering | [Source](https://github.com/noahgift/awslambda) |
 | 16. DevOps War Stories and Interviews | |
 
@@ -56,7 +56,7 @@ Pragmatic AI Labs has 25+ specializations and 125+ courses on Coursera and edX. 
 
 ## Authors
 
-- **Noah Gift:** [noahgift.com](https://noahgift.com) · [LinkedIn](https://www.linkedin.com/in/noahgift) · [GitHub](https://github.com/noahgift) · [Books](https://www.noahgift.com/books/latest/) · [Courses](https://www.noahgift.com/courses/latest/)
+- **Noah Gift:** [noahgift.com](https://noahgift.com) · [LinkedIn](https://www.linkedin.com/in/noahgift) · [GitHub](https://github.com/noahgift) · [Books](https://noahgift.com/books/) · [Courses](https://noahgift.com/courses/)
 - **Kennedy Behrman:** [LinkedIn](https://www.linkedin.com/in/kennedybehrman/)
 - **Alfredo Deza:** [alfredodeza.com](https://www.alfredodeza.com/)
 - **Grig Gheorghiu:** [LinkedIn](https://www.linkedin.com/in/ggheorghiu/)

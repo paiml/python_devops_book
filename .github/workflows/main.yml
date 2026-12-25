@@ -6,14 +6,122 @@ on:
     - cron: '0 12 * * *'
   workflow_dispatch:
 
+# master takes no direct push: a change needs a pull request and the required
+# check `gate`. The action pushes to the branch youtube-videos; the second job
+# merges that commit only if nothing but the video list differs from master.
+permissions: {}
+
+concurrency:
+  group: youtube-videos
+
 jobs:
   update-readme-with-youtube:
     name: Update this repo's README with latest videos from YouTube
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # the only right the third-party action gets
+    outputs:
+      sha: ${{ steps.made.outputs.sha }}
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+      - name: Send the push of the action to the update branch
+        run: |
+          set -eu
+          # The push is forced: leave a branch that somebody else wrote alone.
+          tip=$(git ls-remote origin refs/heads/youtube-videos)
+          if [ -n "$tip" ]; then
+            git fetch -q --depth=1 origin youtube-videos
+            by=$(git log -1 --format=%ce FETCH_HEAD)
+            if [ "$by" != blog-post-bot@example.com ]; then
+              echo "youtube-videos ends in a commit by $by: rename or delete that branch"
+              exit 1
+            fi
+          fi
+          git config remote.origin.push '+HEAD:refs/heads/youtube-videos'
       - uses: gautamkrishnar/blog-post-workflow@c379ef323a0d32800e511926874d893976e400cc
         with:
           comment_tag_name: "YOUTUBE-VIDEOS-LIST"
           feed_list: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNDfiL0D1LUeKWAkRE1xO5Q"
           max_post_count: 7
+      - name: Name the commit to be checked
+        id: made
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  merge-video-list:
+    name: Merge the new video list
+    needs: update-readme-with-youtube
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write # merge
+      pull-requests: write # open the pull request
+      actions: write # start gate.yml on the update branch
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check the list, open the pull request, merge it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.update-readme-with-youtube.outputs.sha }}
+        run: |
+          set -eu
+          git fetch -q origin master
+          git fetch -q origin "$SHA"
+          if git merge-base --is-ancestor "$SHA" origin/master || git diff --quiet origin/master "$SHA"; then
+            echo "nothing new for master"
+            exit 0
+          fi
+          changed=$(git diff --no-renames --name-only origin/master "$SHA")
+          if [ "$changed" != README.md ]; then
+            echo "refused, more than README.md differs from master: $(printf %s "$changed" | tr '\n' ' ')"
+            exit 1
+          fi
+          # README.md of a commit without its video list. Fails unless each
+          # marker is there exactly once, START before END.
+          outside() {
+            git show "$1:README.md" | awk '
+              /<!-- YOUTUBE-VIDEOS-LIST:START -->/ { s++; print; skip = 1; next }
+              /<!-- YOUTUBE-VIDEOS-LIST:END -->/ { e++; if (!skip) bad = 1; skip = 0 }
+              !skip
+              END { exit !(s == 1 && e == 1 && !bad) }'
+          }
+          if ! outside origin/master > "$RUNNER_TEMP/was" || ! outside "$SHA" > "$RUNNER_TEMP/now"; then
+            echo "refused, README.md does not hold each list marker exactly once"
+            exit 1
+          fi
+          if ! cmp "$RUNNER_TEMP/was" "$RUNNER_TEMP/now"; then
+            echo "refused, README.md differs from master outside the video list"
+            exit 1
+          fi
+          pr=$(gh pr list --head youtube-videos --base master --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // ""')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --base master --head youtube-videos \
+              --title "docs(readme): latest videos from YouTube" \
+              --body "Written by the YouTube Videos workflow.")
+          fi
+          # No auto-merge is armed here. One armed by hand would merge whatever is
+          # pushed next, so it is taken off.
+          armed=$(gh pr view "$pr" --json autoMergeRequest --jq '.autoMergeRequest != null')
+          if [ "$armed" = true ]; then
+            gh pr merge "$pr" --disable-auto
+          fi
+          # A push made with the workflow token starts no checks: start the gate.
+          gh workflow run gate.yml --ref youtube-videos
+          # Refused while `gate` is not green, and for any head but the checked
+          # one. Tried every 30 s, 30 times.
+          for _ in $(seq 30); do
+            gh pr merge "$pr" --squash --match-head-commit "$SHA" && break
+            sleep 30
+          done
+          end=$(gh pr view "$pr" --json state,mergeStateStatus,headRefOid \
+            --jq '"\(.state), \(.mergeStateStatus), head \(.headRefOid)"')
+          case $end in
+            MERGED,*) echo "merged $SHA" ;;
+            *)
+              echo "not merged after 15 minutes: $end, checked $SHA"
+              exit 1
+              ;;
+          esac

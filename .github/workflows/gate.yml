@@ -9,6 +9,7 @@
 name: Gate
 
 on:
+  workflow_dispatch: # main.yml starts it on its update branch
   pull_request:
   push:
     branches: [master]

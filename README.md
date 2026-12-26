@@ -66,13 +66,13 @@ Pragmatic AI Labs has 25+ specializations and 125+ courses on Coursera and edX. 
 ![YouTube Channel Subscribers](https://img.shields.io/youtube/channel/subscribers/UCNDfiL0D1LUeKWAkRE1xO5Q?label=YouTube%20Subscribers&style=social)
 
 <!-- YOUTUBE-VIDEOS-LIST:START -->
-- [Pragmatic AI Labs Sovereign AI stack](https://www.youtube.com/watch?v=ZFWmPBYPyzA)
-- [APR Chat Demo](https://www.youtube.com/watch?v=BEsKT-dcbeE)
-- [Building Live Pong Game with Embedded .APR Models 📱](https://www.youtube.com/watch?v=Nv32meSHuQo)
-- [Building Live Pong Game with Embedded .APR Models](https://www.youtube.com/watch?v=MoQ-kiOm57Q)
-- [ELO Ratings Questions](https://www.youtube.com/watch?v=7hkQH_gdZuw)
-- [The 2X Ceiling: Why 100 AI Agents Can't Outcode Amdahl's Law"](https://www.youtube.com/watch?v=_0WwSvUjYZw)
-- [Rust Fundamentals COURSE PREVIEW - Basic components of RUST code](https://www.youtube.com/watch?v=25AKa3ogpT8)
+- [Securing a Containerized App on GitHub: new on Coursera #Shorts](https://www.youtube.com/shorts/3DxCFpjZG9I)
+- [Claude Code Harness Engineering for Agile Leaders: new on Coursera #Shorts](https://www.youtube.com/shorts/Yk9Xm6xDhZs)
+- [Merry Christmas from Pragmatic AI Labs](https://www.youtube.com/watch?v=rmCUcYjqZGc)
+- [New on Coursera: Building Secure Containers #Shorts](https://www.youtube.com/shorts/Ly1oj3s025Y)
+- [New on Coursera: Securing an Application #Shorts](https://www.youtube.com/shorts/YWWmksSxj-c)
+- [New on edX: Capstone: Securing a Small Application #Shorts](https://www.youtube.com/shorts/HW1_TofkJ9I)
+- [New on Coursera: Securing your code on GitHub #Shorts](https://www.youtube.com/shorts/fA78IyDA1aQ)
 <!-- YOUTUBE-VIDEOS-LIST:END -->
 
 ---
